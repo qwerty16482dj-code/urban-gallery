@@ -1,0 +1,91 @@
+/* 1. Шрифты и Основа */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #121212;
+  color: white;
+  overflow: hidden;
+}
+
+/* 2. Улучшения Интерфейса */
+input, button, select, textarea {
+  font-family: inherit;
+}
+
+/* Убираем стрелочки в инпутах цифр */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Скрываем скроллбар */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3. СТИЛИ ДЛЯ КАРТЫ (МАРКЕРЫ) - ВОТ ИХ НЕ ХВАТАЛО */
+
+/* Контейнер маркера */
+.custom-pin-marker {
+  background-color: #222;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  box-sizing: border-box !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Картинка внутри маркера */
+.custom-pin-marker > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Эффект при наведении на маркер */
+.custom-pin-marker:hover {
+  transform: scale(1.2);
+  border-color: #00ff88;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.7);
+  z-index: 9999 !important;
+}
+
+/* Стиль кластеров (черные кружки с цифрами) */
+.custom-cluster-icon {
+  background: rgba(20, 20, 20, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* 4. Анимация загрузки */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

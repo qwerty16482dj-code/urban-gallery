@@ -1,0 +1,1 @@
+// src/components/map/MapPopup.jsx
